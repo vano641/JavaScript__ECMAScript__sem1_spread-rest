@@ -6,47 +6,22 @@
     <title>Document</title>
 </head>
 <body>
-    <!-- Задание 3 (Замыкания 20 минут)
-        1. Напишите функцию createCalculator, которая принимает начальное
-        значение и возвращает объект с двумя методами: add и subtract.
-        Метод add должен увеличивать значение на переданное число, а
-        метод subtract должен уменьшать значение на переданное число.
-        Значение должно быть доступно только через методы объекта, а не
-        напрямую. -->
+    <!-- Задание 4 (Лексический контекст 15 минут)
+        1. Напишите функцию createGreeting, которая принимает имя
+        пользователя и возвращает функцию, которая будет выводить
+        приветствие с использованием этого имени.
+        // Пример использования:
+        const greeting = createGreeting('John');
+        greeting(); // Ожидаемый результат: "Hello, John!" -->
         
     <script>
-        function createCalculator(initialValue) {
-            let value = initialValue;
-
-            // return {
-            //     add: function (num) {
-            //         value += num;
-            //     },
-            //     subtrack: function(num) {
-            //         value -= num;
-            //     },
-            //     getValue: function () {
-            //         return value;
-            //     },
-            // }
-            return {
-                add(num) {
-                    value += num;
-                },
-                subtrack(num) {
-                    value -= num;
-                },
-                getValue() {
-                    return value;
-                },
+       function createGreeting(user) {
+            return function () {
+                console.log(`Hello ${user}!`);
             }
-        }
-
-        const calculator = createCalculator(10);
-        calculator.add(5);
-        calculator.subtrack(2);
-        calculator.subtrack(8);
-        console.log(calculator.getValue()); // => 10 + 5 - 2 - 8 = 5
+       }
+       const greeting = createGreeting('Ivan'); // по другому не работает
+       greeting();
     </script>
 </body>
 </html>
