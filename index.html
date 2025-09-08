@@ -6,44 +6,35 @@
     <title>Document</title>
 </head>
 <body>
-    <!-- Задание 1 (тайминг 20 минут)
-        1. Создайте функцию mergeArrays, которая принимает два
-            массива и возвращает новый массив, содержащий все
-            элементы из обоих массивов. Используйте spread
-            оператор для объединения массивов.
-            mergeArrays([1, 2, 3], [4, 5, 6]); // Ожидаемый результат: [1,
-            2, 3, 4, 5, 6]
-
-        2. Создайте функцию removeDuplicates, которая принимает
-            любое количество аргументов и возвращает новый
-            массив, содержащий только уникальные значения.
-            Используйте rest оператор для сбора всех аргументов в
-            массив а затем filter для определения дубликатов.
-            removeDuplicates(1, 2, 3, 2, 4, 1, 5); // Ожидаемый
-            результат: [1, 2, 3, 4, 5] -->
+    <!-- Задание 2 (Чистые функции 25минут)
+            1. Напишите функцию getEvenNumbers, которая принимает массив
+                чисел в качестве аргумента и возвращает новый массив,
+                содержащий только четные числа.
+            2. Задача: Напишите функцию calculateAverage, которая принимает
+                массив чисел в качестве аргумента и возвращает среднее значение
+                этих чисел.
+            3. Напишите функцию capitalizeFirstLetter, которая принимает строку в
+                качестве аргумента и возвращает новую строку, в которой первая
+                буква каждого слова является заглавной. -->
         
     <script>
-    //1.
-        // const arr1 = [1, 2, 3];
-        // const arr2 = [4, 5, 6];
-
-        // function mergeArrays(array1, array2) {
-        //     return [...array1, ...array2];
-        // }
-        // console.log(mergeArrays(arr1, arr2));
-
-        //ЭТАЛОН:
-        const mergeArrays = (arr1, arr2) => [...arr1, ...arr2];
-        console.log(mergeArrays([1, 5, 8], [9, 10, 2]));
-
+    // 1.
+        const getEvenNumbers = (number) => number.filter(item => item % 2 === 0);
+        console.log(getEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8]));
     // 2.
-        // function removeDuplicates(...args) {
-        //     return args.filter((val, index) => args.indexOf(val) === index);
-        // }
-        // console.log(removeDuplicates(1, 2, 3, 2, 4, 1, 5));
-
-        const removeDuplicates = (...args) => args.filter((val, index) => args.indexOf(val) === index);
-        console.log(removeDuplicates(1, 5, 3, 2, 4, 1, 5, 2));
+        function calculateAverage(numbers) {
+            const sum = numbers.reduce((accumulator, current) => accumulator + current, 0);
+            return sum / numbers.length;  
+        }
+        console.log(calculateAverage([1, 2, 3, 4]));
+    // 3.
+        const capitalizeFirstLetter = (str) => {
+            return str
+                .split(' ')
+                .map(item => item.charAt(0).toUpperCase() + item.slice(1))
+                .join(' ');
+        }
+        console.log(capitalizeFirstLetter('hello my world'));
     </script>
 </body>
 </html>
