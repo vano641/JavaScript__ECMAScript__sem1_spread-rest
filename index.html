@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Задание 1 (тайминг 20 минут)
+        1. Создайте функцию mergeArrays, которая принимает два
+            массива и возвращает новый массив, содержащий все
+            элементы из обоих массивов. Используйте spread
+            оператор для объединения массивов.
+            mergeArrays([1, 2, 3], [4, 5, 6]); // Ожидаемый результат: [1,
+            2, 3, 4, 5, 6]
+
+        2. Создайте функцию removeDuplicates, которая принимает
+            любое количество аргументов и возвращает новый
+            массив, содержащий только уникальные значения.
+            Используйте rest оператор для сбора всех аргументов в
+            массив а затем filter для определения дубликатов.
+            removeDuplicates(1, 2, 3, 2, 4, 1, 5); // Ожидаемый
+            результат: [1, 2, 3, 4, 5] -->
+        
+    <script>
+    //1.
+        // const arr1 = [1, 2, 3];
+        // const arr2 = [4, 5, 6];
+
+        // function mergeArrays(array1, array2) {
+        //     return [...array1, ...array2];
+        // }
+        // console.log(mergeArrays(arr1, arr2));
+
+        //ЭТАЛОН:
+        const mergeArrays = (arr1, arr2) => [...arr1, ...arr2];
+        console.log(mergeArrays([1, 5, 8], [9, 10, 2]));
+
+    // 2.
+        // function removeDuplicates(...args) {
+        //     return args.filter((val, index) => args.indexOf(val) === index);
+        // }
+        // console.log(removeDuplicates(1, 2, 3, 2, 4, 1, 5));
+
+        const removeDuplicates = (...args) => args.filter((val, index) => args.indexOf(val) === index);
+        console.log(removeDuplicates(1, 5, 3, 2, 4, 1, 5, 2));
+    </script>
+</body>
+</html>
