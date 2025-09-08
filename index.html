@@ -6,30 +6,26 @@
     <title>Document</title>
 </head>
 <body>
-    <!-- Задание 5 (тайминг 15 минут)
-        1. Задача: Напишите функцию createPasswordChecker, которая
-        принимает допустимую длину пароля в качестве аргумента и
-        возвращает функцию для проверки введенного пароля.
-        Возвращаемая функция должна принимать пароль и возвращать
-        true, если его длина соответствует допустимой, и false в противном
-        случае.
+    <!-- Задание 6 (Рекурсия 25 минут)
+        1. Напишите рекурсивную функцию sumDigits, которая принимает
+        положительное целое число в качестве аргумента и возвращает
+        сумму его цифр.
 
         // Пример использования:
-        const isPasswordValid = createPasswordChecker(8);
-        console.log(isPasswordValid('password')); // Ожидаемый результат:
-        false
-        console.log(isPasswordValid('secret')); // Ожидаемый результат: true -->
+        console.log(sumDigits(123)); // Ожидаемый результат: 6 (1 + 2 + 3)
+        console.log(sumDigits(456789)); // Ожидаемый результат: 39 (4 + 5 + 6
+        + 7 + 8 + 9) -->
         
     <script>
-        function createPasswordChecker(maxLength) {
-            return function (password) {
-                return password.length <= maxLength;
+        function sumDigits(num) {
+            if (num < 10) {
+                return num;
             }
+            return num % 10 + sumDigits(Math.floor(num / 10 ));
         }
 
-        const isPasswordValid = createPasswordChecker(8);
-        console.log(isPasswordValid('newpassword')); // Ожидаемый результат: false
-        console.log(isPasswordValid('secret')); // Ожидаемый результат: true
+        console.log(sumDigits(123)); // Ожидаемый результат: 6 (1 + 2 + 3)
+        console.log(sumDigits(456789)); // Ожидаемый результат: 39 (4 + 5 + 6 + 7 + 8 + 9)
     </script>
 </body>
 </html>
